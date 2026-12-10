@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="560" viewBox="0 0 920 560" font-family="Arial, Helvetica, sans-serif">
+  <rect x="0" y="0" width="920" height="560" fill="#ffffff"/>
+  <text x="460" y="36" text-anchor="middle" font-size="20" font-weight="bold" fill="#1a2e3d">Offline Voice AI Agent: pipeline and evaluation</text>
+  <text x="460" y="60" text-anchor="middle" font-size="13" fill="#5a6b7a">Everything runs on the device. No audio or text leaves the machine.</text>
+
+  <!-- Panel A -->
+  <rect x="30" y="80" width="860" height="200" rx="8" fill="#f4f8fb" stroke="#d9e2ea"/>
+  <text x="50" y="108" font-size="14" font-weight="bold" fill="#2f6690">A. One turn of the live pipeline</text>
+
+  <g font-size="13" fill="#1a2e3d">
+    <rect x="50" y="130" width="130" height="64" rx="6" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+    <text x="115" y="156" text-anchor="middle" font-weight="bold">Audio file</text>
+    <text x="115" y="176" text-anchor="middle" font-size="11" fill="#5a6b7a">WAV in, no mic needed</text>
+
+    <rect x="230" y="130" width="150" height="64" rx="6" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+    <text x="305" y="150" text-anchor="middle" font-weight="bold">Speech to text</text>
+    <text x="305" y="168" text-anchor="middle" font-size="11" fill="#5a6b7a">faster-whisper tiny</text>
+    <text x="305" y="184" text-anchor="middle" font-size="11" fill="#5a6b7a">int8, beam size 1</text>
+
+    <rect x="430" y="130" width="150" height="64" rx="6" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+    <text x="505" y="150" text-anchor="middle" font-weight="bold">Reply</text>
+    <text x="505" y="168" text-anchor="middle" font-size="11" fill="#5a6b7a">Qwen2.5-0.5B-Instruct</text>
+    <text x="505" y="184" text-anchor="middle" font-size="11" fill="#5a6b7a">greedy, max 80 tokens</text>
+
+    <rect x="630" y="130" width="150" height="64" rx="6" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+    <text x="705" y="150" text-anchor="middle" font-weight="bold">Speech output</text>
+    <text x="705" y="168" text-anchor="middle" font-size="11" fill="#5a6b7a">Piper TTS, VITS voices</text>
+    <text x="705" y="184" text-anchor="middle" font-size="11" fill="#5a6b7a">en_US or ur_PK</text>
+  </g>
+
+  <g stroke="#2f6690" stroke-width="2" fill="none">
+    <line x1="180" y1="162" x2="228" y2="162"/><polygon points="228,162 218,157 218,167" fill="#2f6690" stroke="none"/>
+    <line x1="380" y1="162" x2="428" y2="162"/><polygon points="428,162 418,157 418,167" fill="#2f6690" stroke="none"/>
+    <line x1="580" y1="162" x2="628" y2="162"/><polygon points="628,162 618,157 618,167" fill="#2f6690" stroke="none"/>
+  </g>
+
+  <rect x="50" y="212" width="810" height="52" rx="6" fill="#ffffff" stroke="#2f6690" stroke-width="1.5"/>
+  <text x="455" y="234" text-anchor="middle" font-size="13" fill="#1a2e3d" font-weight="bold">WAV out: the spoken reply</text>
+  <text x="455" y="252" text-anchor="middle" font-size="11" fill="#5a6b7a">Language is detected at the STT stage, and the reply uses the same language.</text>
+  <line x1="705" y1="194" x2="705" y2="210" stroke="#2f6690" stroke-width="2"/>
+  <polygon points="705,212 700,202 710,202" fill="#2f6690"/>
+
+  <!-- Panel B -->
+  <rect x="30" y="300" width="860" height="220" rx="8" fill="#fdf6ef" stroke="#e3cfae"/>
+  <text x="50" y="328" font-size="14" font-weight="bold" fill="#c1662e">B. Round-trip evaluation loop (no microphone, no recorded dataset)</text>
+
+  <g font-size="13" fill="#1a2e3d">
+    <rect x="50" y="350" width="150" height="64" rx="6" fill="#ffffff" stroke="#c1662e" stroke-width="1.5"/>
+    <text x="125" y="376" text-anchor="middle" font-weight="bold">Known sentence</text>
+    <text x="125" y="394" text-anchor="middle" font-size="11" fill="#5a6b7a">reference text, en or ur</text>
+
+    <rect x="250" y="350" width="150" height="64" rx="6" fill="#ffffff" stroke="#c1662e" stroke-width="1.5"/>
+    <text x="325" y="376" text-anchor="middle" font-weight="bold">Piper speaks it</text>
+    <text x="325" y="394" text-anchor="middle" font-size="11" fill="#5a6b7a">synthetic clean speech</text>
+
+    <rect x="450" y="350" width="150" height="64" rx="6" fill="#ffffff" stroke="#c1662e" stroke-width="1.5"/>
+    <text x="525" y="376" text-anchor="middle" font-weight="bold">Whisper hears it</text>
+    <text x="525" y="394" text-anchor="middle" font-size="11" fill="#5a6b7a">faster-whisper tiny</text>
+
+    <rect x="650" y="350" width="210" height="64" rx="6" fill="#ffffff" stroke="#c1662e" stroke-width="1.5"/>
+    <text x="755" y="370" text-anchor="middle" font-weight="bold">WER vs the reference</text>
+    <text x="755" y="388" text-anchor="middle" font-size="11" fill="#5a6b7a">word error rate, per sentence</text>
+    <text x="755" y="404" text-anchor="middle" font-size="11" fill="#5a6b7a">and mean, per language</text>
+  </g>
+
+  <g stroke="#c1662e" stroke-width="2" fill="none">
+    <line x1="200" y1="382" x2="248" y2="382"/><polygon points="248,382 238,377 238,387" fill="#c1662e" stroke="none"/>
+    <line x1="400" y1="382" x2="448" y2="382"/><polygon points="448,382 438,377 438,387" fill="#c1662e" stroke="none"/>
+    <line x1="600" y1="382" x2="648" y2="382"/><polygon points="648,382 638,377 638,387" fill="#c1662e" stroke="none"/>
+  </g>
+
+  <text x="460" y="448" text-anchor="middle" font-size="13" fill="#1a2e3d">The loop tests STT on real audio, using TTS as the speaker.</text>
+  <text x="460" y="470" text-anchor="middle" font-size="13" fill="#1a2e3d">Same pipeline, same clean speech, both languages: that is what makes the English vs Urdu gap a fair comparison.</text>
+  <text x="460" y="500" text-anchor="middle" font-size="12" fill="#5a6b7a">Results: English mean WER 0.000, Urdu mean WER 0.693 (3 sentences each). See figures/wer_per_sentence.png.</text>
+</svg>
