@@ -1,0 +1,45 @@
+# Evaluation sentences for the round-trip WER test (English).
+# One sentence per line. Lines starting with # are type labels, not sentences.
+# The first 3 sentences are the original pilot set, kept first so the
+# stored results in results/results_en.json remain a subset of this set.
+# Types: statement, question, command, name, number.
+# statement
+The weather is pleasant today.
+# question
+What is the capital of France?
+# command
+Please turn off the lights.
+# statement, name
+My name is Ayesha and I study computer science.
+# command, number
+Please set an alarm for seven in the morning.
+# question
+What time does the library open?
+# statement, number
+The train arrives at platform number three.
+# question
+Can you remind me to call my mother tomorrow?
+# statement, number
+I need two tickets for the evening show.
+# statement, number
+The meeting starts at ten thirty.
+# question
+Where is the nearest hospital?
+# command
+Please play some quiet music.
+# statement, name
+My brother Ali works in Lahore.
+# question, number
+How many students are in this class?
+# command
+Turn on the fan and close the window.
+# statement, number
+The book costs five hundred rupees.
+# question
+What is the weather like in Karachi tomorrow?
+# command, name
+Please send a message to Sara.
+# statement, number
+I have three assignments due this week.
+# command
+Open the door and switch on the light.

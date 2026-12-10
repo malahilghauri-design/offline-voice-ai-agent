@@ -1,0 +1,45 @@
+# Evaluation sentences for the round-trip WER test (Urdu).
+# One sentence per line. Lines starting with # are type labels, not sentences.
+# The first 3 sentences are the original pilot set, kept first so the
+# stored results in results/results_ur.json remain a subset of this set.
+# Types: statement, question, command, name, number.
+# statement
+آج موسم اچھا ہے۔
+# question
+پاکستان کا دارالحکومت کونسا ہے؟
+# command
+مہربانی کر کے بتی بند کر دیں۔
+# statement, name
+میرا نام عائشہ ہے اور میں کمپیوٹر سائنس پڑھتی ہوں۔
+# command, number
+براہ کرم صبح سات بجے الارم لگا دیں۔
+# question
+لائبریری کس وقت کھلتی ہے؟
+# statement, number
+ٹرین پلیٹ فارم نمبر تین پر آتی ہے۔
+# question
+کیا آپ مجھے کل اپنی والدہ کو فون کرنے کی یاد دلا سکتے ہیں؟
+# statement, number
+مجھے شام کے شو کے لیے دو ٹکٹ چاہییں۔
+# statement, number
+میٹنگ ساڑھے دس بجے شروع ہوتی ہے۔
+# question
+قریب ترین اسپتال کہاں ہے؟
+# command
+براہ کرم ہلکی موسیقی چلائیں۔
+# statement, name
+میرا بھائی علی لاہور میں کام کرتا ہے۔
+# question, number
+اس کلاس میں کتنے طلبہ ہیں؟
+# command
+پنکھا چلا دیں اور کھڑکی بند کر دیں۔
+# statement, number
+اس کتاب کی قیمت پانچ سو روپے ہے۔
+# question
+کل کراچی میں موسم کیسا رہے گا؟
+# command, name
+براہ کرم سارہ کو پیغام بھیج دیں۔
+# statement, number
+اس ہفتے میرے تین اسائنمنٹ جمع کروانے ہیں۔
+# command
+دروازہ کھولیں اور بتی جلا دیں۔
