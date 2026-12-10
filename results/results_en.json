@@ -1,0 +1,26 @@
+{
+  "language": "en",
+  "stt_model": "tiny",
+  "n": 3,
+  "mean_wer": 0.0,
+  "rows": [
+    {
+      "reference": "The weather is pleasant today.",
+      "hypothesis": "The weather is pleasant today.",
+      "detected_language": "en",
+      "wer": 0.0
+    },
+    {
+      "reference": "What is the capital of France?",
+      "hypothesis": "What is the capital of France?",
+      "detected_language": "en",
+      "wer": 0.0
+    },
+    {
+      "reference": "Please turn off the lights.",
+      "hypothesis": "Please turn off the lights.",
+      "detected_language": "en",
+      "wer": 0.0
+    }
+  ]
+}
