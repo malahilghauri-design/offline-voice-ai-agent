@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Only the dev requirements are installed here on purpose. The unit
+      # tests use fake STT/LLM/TTS stand-ins and need no model libraries
+      # (torch is imported lazily in src/llm.py for the same reason).
+      # Installing requirements.txt would pull torch, transformers,
+      # faster-whisper and Piper, which the tests never touch.
+      - run: pip install -r requirements-dev.txt
+      - run: python -m pytest tests/ -q
