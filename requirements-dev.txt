@@ -1,0 +1,4 @@
+pytest==9.2.0
+# matplotlib is pinned from a fresh install (pip freeze, Dec 2026).
+# scripts/plot_figures.py needs it to regenerate the figures.
+matplotlib==3.11.2
