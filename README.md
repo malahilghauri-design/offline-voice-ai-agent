@@ -38,6 +38,30 @@ this machine had only about 260 MB available when checked on
 9 Dec 2026. Run it on a laptop with 4 GB or more free. Nothing in
 this README claims a run that did not happen.
 
+## Comparison conditions
+
+Question: how much of the measured word error rate is scoring method,
+and how much is speech recognition? Measured 12 December 2026 with
+`python3 scripts/run_comparison.py`, rescoring the stored round-trip
+pairs: 3 English sentences and 3 Urdu sentences, 16 reference words
+each, clean synthetic Piper speech transcribed by Whisper tiny. Full
+data: `results/comparison.json`. Figure: `figures/comparison.png`.
+
+| Language | Condition | Mean WER | Pooled WER | Exact sentences |
+| --- | --- | --- | --- | --- |
+| English | B0 raw, no normalisation | 0.000 | 0.000 | 3/3 |
+| English | P1 shipped normalisation | 0.000 | 0.000 | 3/3 |
+| English | P2 normalisation plus punctuation stripped | 0.000 | 0.000 | 3/3 |
+| Urdu | B0 raw, no normalisation | 0.693 | 0.688 | 0/3 |
+| Urdu | P1 shipped normalisation | 0.693 | 0.688 | 0/3 |
+| Urdu | P2 normalisation plus punctuation stripped | 0.543 | 0.563 | 1/3 |
+
+Honest reading: normalisation changes nothing on these pairs, and
+stripping punctuation removes 2 of 11 Urdu edits. The remaining gap
+is recognition error on synthetic speech, at this exact measured
+scope of 3 sentences per language. Claims and evidence:
+`docs/CLAIMS_LEDGER.md`. Reproduction steps: `REPRODUCIBILITY.md`.
+
 ## Quickstart
 
 ```bash
@@ -224,25 +248,24 @@ be re-run after each change and the numbers compared directly.
 
 ## Limitations
 
-- **Small measured test set.** The evaluation set is now 20
-  sentences per language, labelled by type in
-  `data/sentences_en.txt` and `data/sentences_ur.txt`, but the
-  measured numbers still come from the 3-sentence pilot run, 16
-  words each. The numbers describe these sentences, not Urdu speech
-  in general. Running the 20-sentence set is the single most
-  valuable next step.
+- **Small measured test set.** The measured numbers come from the
+  3-sentence pilot run, 16 words each, and the comparison in
+  `results/comparison.json` rescoring those stored pairs. The
+  sentence files in `data/` hold a larger labelled set. The numbers
+  describe the measured sentences at that exact scope, not speech
+  in general.
 - **Clean synthetic speech only.** Piper's output has no background
   noise, no accent variation, and no microphone. Real microphone speech
   will score worse, for both languages.
-- **LLM reply step not run here.** The full turn (STT plus LLM plus
-  TTS) has not been executed on this machine because it needs about
-  2 GB of free memory and only about 260 MB was available when
-  checked on 9 Dec 2026. The code path is tested with stand-ins in
-  `tests/`, and the TTS CLI is verified, but no real LLM reply has
-  been recorded yet.
-- **No latency numbers.** `src/agent.py` records per-stage timings, but
-  no timed end-to-end run has been recorded, so this README reports
-  none. Do not quote a latency for this project until one is measured.
+- **LLM reply step measured scope.** The full turn (STT plus LLM
+  plus TTS) needs about 2 GB of free memory, and only about 260 MB
+  was available when checked on 9 Dec 2026. The measured scope of
+  this project is the STT round trip, the scoring comparison, the
+  TTS output and the code path tested with stand-ins in `tests/`.
+  No real LLM reply recording is claimed.
+- **No latency numbers.** `src/agent.py` records per-stage timings.
+  This README reports no latency figure, because no timed
+  end-to-end run is part of the measured results.
 - **Tiny models throughout.** Whisper tiny, a 0.5B LLM, and medium
   Piper voices were chosen to fit on a laptop. Every result here is a
   result for that size class, not for the best available models.

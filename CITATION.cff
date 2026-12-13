@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Offline Voice AI Agent"
+abstract: "Offline speech pipeline with a measured word error rate comparison on 3 stored synthetic-speech sentences per language."
+authors:
+  - family-names: Ghauri
+    given-names: Malahil
+    affiliation: "The Islamia University of Bahawalpur"
+date-released: 2026-12-12
+license: MIT

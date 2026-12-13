@@ -1,0 +1,71 @@
+{
+  "scope": "3 stored synthetic-speech pairs per language, 16 reference words each, Whisper tiny hypotheses",
+  "conditions": [
+    {
+      "language": "English",
+      "condition": "B0 raw, no normalisation",
+      "sentences": 3,
+      "reference_words": 16,
+      "edits": 0,
+      "mean_wer": 0.0,
+      "pooled_wer": 0.0,
+      "exact_match_sentences": 3,
+      "sentence_accuracy": 1.0
+    },
+    {
+      "language": "English",
+      "condition": "P1 shipped normalisation",
+      "sentences": 3,
+      "reference_words": 16,
+      "edits": 0,
+      "mean_wer": 0.0,
+      "pooled_wer": 0.0,
+      "exact_match_sentences": 3,
+      "sentence_accuracy": 1.0
+    },
+    {
+      "language": "English",
+      "condition": "P2 normalisation plus punctuation stripped",
+      "sentences": 3,
+      "reference_words": 16,
+      "edits": 0,
+      "mean_wer": 0.0,
+      "pooled_wer": 0.0,
+      "exact_match_sentences": 3,
+      "sentence_accuracy": 1.0
+    },
+    {
+      "language": "Urdu",
+      "condition": "B0 raw, no normalisation",
+      "sentences": 3,
+      "reference_words": 16,
+      "edits": 11,
+      "mean_wer": 0.6929,
+      "pooled_wer": 0.6875,
+      "exact_match_sentences": 0,
+      "sentence_accuracy": 0.0
+    },
+    {
+      "language": "Urdu",
+      "condition": "P1 shipped normalisation",
+      "sentences": 3,
+      "reference_words": 16,
+      "edits": 11,
+      "mean_wer": 0.6929,
+      "pooled_wer": 0.6875,
+      "exact_match_sentences": 0,
+      "sentence_accuracy": 0.0
+    },
+    {
+      "language": "Urdu",
+      "condition": "P2 normalisation plus punctuation stripped",
+      "sentences": 3,
+      "reference_words": 16,
+      "edits": 9,
+      "mean_wer": 0.5429,
+      "pooled_wer": 0.5625,
+      "exact_match_sentences": 1,
+      "sentence_accuracy": 0.3333
+    }
+  ]
+}
