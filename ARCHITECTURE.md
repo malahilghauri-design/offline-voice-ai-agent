@@ -76,3 +76,6 @@ WER 0.000 (pooled 0.000), Urdu mean WER 0.693 (pooled 0.688, 11 edits
 over 16 reference words) for the 3-sentence pilot run. The figures in
 `figures/` are regenerated from those files with
 `scripts/plot_figures.py`.
+
+## Documentation pass 17 Dec 2026
+English WER 0.000, Urdu WER 0.693 raw / 0.543 punctuation stripped. Pushed 10 Dec 2026, no .onnx uploaded.
